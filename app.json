@@ -47,6 +47,17 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "7d6d68f1-212a-487e-8e70-de1dd6af1b2c"
+      }
+    },
+    "owner": "athif00"
   }
 }
