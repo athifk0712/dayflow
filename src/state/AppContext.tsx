@@ -86,7 +86,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [notificationPermission, setNotificationPermission] = useState<PermissionState | 'checking'>('checking');
   const [calendars, setCalendars] = useState<CalendarsState>({ status: 'idle', items: [], error: null });
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
 
   const reloadActivities = useCallback(async () => {
     try {
@@ -95,7 +97,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setActivitiesState('ready');
       setActivitiesError(null);
       return list;
-    } catch (e) {
+    } catch {
       setActivitiesState('error');
       setActivitiesError('Data aktivitas tidak bisa dibaca dari penyimpanan HP.');
       return null;
@@ -113,6 +115,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const updateSettings = useCallback(
     async (patch: Partial<Settings>) => {
       const next = { ...settingsRef.current, ...patch };
+      settingsRef.current = next;
       setSettings(next);
       await Promise.all(Object.entries(patch).map(([k, v]) => writeSetting(db, k, v)));
     },

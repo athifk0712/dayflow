@@ -1,7 +1,8 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { addMonths, DAY_SHORT, formatTime, isSameDay, MONTH_NAMES, startOfDay, startOfMonth, startOfWeek, addDays, type TimeFormat, type WeekStart } from '../domain/time';
+import { useNow } from '../state/hooks';
 import { Button, Icon, T } from './components';
 import { radius, space, useTheme } from './theme';
 
@@ -26,18 +27,21 @@ export function DatePickerModal({
   const [month, setMonth] = useState(startOfMonth(value));
   const [picked, setPicked] = useState(startOfDay(value));
 
-  useEffect(() => {
+  const today = useNow();
+  // Setel ulang bulan & tanggal terpilih tiap kali modal dibuka atau nilainya berubah.
+  const [synced, setSynced] = useState<{ visible: boolean; value: number }>({ visible, value });
+  if (synced.visible !== visible || synced.value !== value) {
+    setSynced({ visible, value });
     if (visible) {
       setMonth(startOfMonth(value));
       setPicked(startOfDay(value));
     }
-  }, [visible, value]);
+  }
 
   const first = startOfWeek(month, weekStart);
   const m = new Date(month).getMonth();
   const cells = Array.from({ length: 42 }, (_, i) => addDays(first, i));
   const weeks = [0, 1, 2, 3, 4, 5].map((w) => cells.slice(w * 7, w * 7 + 7)).filter((w) => w.some((d) => new Date(d).getMonth() === m));
-  const today = Date.now();
   const header = Array.from({ length: 7 }, (_, i) => DAY_SHORT[(weekStart + i) % 7]);
 
   return (

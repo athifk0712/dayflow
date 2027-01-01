@@ -8,7 +8,7 @@ import { useApp } from '@/state/AppContext';
 import { useNow } from '@/state/hooks';
 import { CategoryChip } from '@/ui/ActivityRow';
 import { Banner, Button, Card, Row, StateView, T } from '@/ui/components';
-import { radius, space, useTheme } from '@/ui/theme';
+import { radius, useTheme } from '@/ui/theme';
 
 export default function ActivityDetailScreen() {
   const t = useTheme();

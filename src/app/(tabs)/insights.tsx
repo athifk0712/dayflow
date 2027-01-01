@@ -8,7 +8,7 @@ import { addDays, DAY_NAMES, DAY_SHORT, formatHours, formatShortDate, isSameDay,
 import { useApp } from '@/state/AppContext';
 import { useNow } from '@/state/hooks';
 import { Card, Icon, StateView, T } from '@/ui/components';
-import { radius, space, useTheme } from '@/ui/theme';
+import { space, useTheme } from '@/ui/theme';
 
 export default function InsightsScreen() {
   const t = useTheme();
@@ -117,7 +117,7 @@ export default function InsightsScreen() {
               })}
             </Card>
             <T variant="caption" color="secondary" style={{ lineHeight: 18 }}>
-              Dihitung otomatis dari jadwalmu. "Sudah lewat" berarti waktu jadwalnya berakhir — bukan penilaian apakah kamu melakukannya.
+              Dihitung otomatis dari jadwalmu. &quot;Sudah lewat&quot; berarti waktu jadwalnya berakhir — bukan penilaian apakah kamu melakukannya.
             </T>
           </>
         )}

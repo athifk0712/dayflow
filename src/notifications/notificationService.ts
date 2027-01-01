@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance, IosAuthorizationStatus } from 'expo-notifications';
 import { Platform } from 'react-native';
 import type { PermissionState } from '../domain/types';
 import type { PlannedReminder } from './reminderPlan';
@@ -21,7 +22,7 @@ export async function configureNotifications(): Promise<void> {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: 'Pengingat jadwal',
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: AndroidImportance.HIGH,
     });
   }
 }
@@ -30,13 +31,13 @@ function toState(p: Notifications.NotificationPermissionsStatus): PermissionStat
   if (Platform.OS === 'ios') {
     const s = p.ios?.status;
     if (
-      s === Notifications.IosAuthorizationStatus.AUTHORIZED ||
-      s === Notifications.IosAuthorizationStatus.PROVISIONAL ||
-      s === Notifications.IosAuthorizationStatus.EPHEMERAL
+      s === IosAuthorizationStatus.AUTHORIZED ||
+      s === IosAuthorizationStatus.PROVISIONAL ||
+      s === IosAuthorizationStatus.EPHEMERAL
     ) {
       return 'granted';
     }
-    if (s === Notifications.IosAuthorizationStatus.NOT_DETERMINED) return 'undetermined';
+    if (s === IosAuthorizationStatus.NOT_DETERMINED) return 'undetermined';
     return 'denied';
   }
   if (p.granted) return 'granted';

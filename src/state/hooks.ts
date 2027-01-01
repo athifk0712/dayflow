@@ -44,21 +44,20 @@ export interface ExternalEventsState {
 export function useExternalEvents(start: number, end: number): ExternalEventsState {
   const { gateway, visibleCalendars, calendarPermission, activities } = useApp();
   const [events, setEvents] = useState<ExternalEvent[]>([]);
-  const [loading, setLoading] = useState(false);
+  // kunci permintaan terakhir yang sudah selesai; loading = kunci sekarang belum selesai
+  const [doneKey, setDoneKey] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
 
   const ownIds = useMemo(() => new Set(activities.flatMap((a) => a.externalEventIds)), [activities]);
   const calKey = visibleCalendars.map((c) => c.id).join('|');
 
+  const enabled = calendarPermission === 'granted' && visibleCalendars.length > 0;
+  const requestKey = `${start}|${end}|${calKey}|${nonce}`;
+
   useEffect(() => {
     let alive = true;
-    if (calendarPermission !== 'granted' || !visibleCalendars.length) {
-      setEvents([]);
-      setError(null);
-      return;
-    }
-    setLoading(true);
+    if (!enabled) return;
     gateway
       .listEvents(visibleCalendars, start, end)
       .then((list) => {
@@ -67,14 +66,14 @@ export function useExternalEvents(start: number, end: number): ExternalEventsSta
         setError(null);
       })
       .catch(() => alive && setError('Jadwal dari kalender HP tidak bisa dimuat.'))
-      .finally(() => alive && setLoading(false));
+      .finally(() => alive && setDoneKey(requestKey));
     return () => {
       alive = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [start, end, calKey, calendarPermission, nonce, gateway]);
+  }, [enabled, requestKey, start, end, calKey, calendarPermission, nonce, gateway]);
 
   const reload = useCallback(() => setNonce((n) => n + 1), []);
-  const filtered = useMemo(() => events.filter((e) => !ownIds.has(e.id)), [events, ownIds]);
-  return { events: filtered, loading, error, reload };
+  const filtered = useMemo(() => (enabled ? events.filter((e) => !ownIds.has(e.id)) : []), [enabled, events, ownIds]);
+  return { events: filtered, loading: enabled && doneKey !== requestKey, error: enabled ? error : null, reload };
 }

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Alert, Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import type { DeviceCalendar } from '@/domain/types';
 import { useApp, type Settings } from '@/state/AppContext';
 import { Banner, Button, Card, Chip, Icon, Row, SectionTitle, StateView, Switch, T } from '@/ui/components';
 import { radius, space, useTheme } from '@/ui/theme';

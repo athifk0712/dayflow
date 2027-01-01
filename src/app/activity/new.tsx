@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from 'expo-router';
-import React, { useMemo } from 'react';
+import React, { useState } from 'react';
 import { HOUR, nextHalfHour } from '@/domain/time';
 import { useApp } from '@/state/AppContext';
 import { ActivityForm } from '@/ui/ActivityForm';
@@ -7,7 +7,8 @@ import { ActivityForm } from '@/ui/ActivityForm';
 export default function NewActivityScreen() {
   const { settings, calendarPermission, writableCalendars } = useApp();
   const { start } = useLocalSearchParams<{ start?: string }>();
-  const initial = useMemo(() => {
+  // nilai awal dihitung sekali saat form dibuka
+  const [initial] = useState(() => {
     const s = start && Number.isFinite(Number(start)) ? Number(start) : nextHalfHour(Date.now());
     const dest =
       calendarPermission === 'granted' && writableCalendars.some((c) => c.id === settings.defaultCalendarId)
@@ -24,8 +25,6 @@ export default function NewActivityScreen() {
       recurrence: { freq: 'none' as const },
       calendarId: dest,
     };
-    // nilai awal dihitung sekali saat form dibuka
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  });
   return <ActivityForm initial={initial} />;
 }

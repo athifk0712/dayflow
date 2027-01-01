@@ -137,7 +137,7 @@ export default function TodayScreen() {
               )}
               {rows.length > 0 ? (
                 <T variant="caption" color="secondary" style={{ marginTop: space.xs, lineHeight: 18 }}>
-                  Status berubah otomatis mengikuti jam. "Lewat" berarti waktunya sudah berakhir.
+                  Status berubah otomatis mengikuti jam. &quot;Lewat&quot; berarti waktunya sudah berakhir.
                 </T>
               ) : null}
             </View>

@@ -10,6 +10,7 @@ _31 Desember 2026 · Expo SDK 58 · React Native 0.88 · TypeScript_
 npm install
 npm test               # unit test
 npm run typecheck      # TypeScript
+npm run lint           # ESLint (eslint-config-expo)
 # Android (butuh Android SDK + JDK 17):
 npx expo run:android
 # atau build cloud (Android & iOS, tanpa Android Studio/Xcode).
@@ -65,7 +66,7 @@ Arti "Dites" di tabel:
 4. Deteksi bentrok untuk aktivitas berulang hanya mengecek tanggal pertamanya.
 5. Event "sepanjang hari" dari kalender HP ditampilkan, tapi tidak ikut dicek bentrok.
 6. Di Android 12+, notifikasi bisa terlambat beberapa menit kalau izin *alarm tepat waktu* tidak diberikan.
-7. Lint belum dijalankan (`npx expo lint` akan menambah konfigurasi ESLint ke project).
+7. Lint sudah disiapkan (`eslint.config.js`, `npm run lint`) dan lolos tanpa error/warning. Belum ada build native (APK/IPA) yang dibuat.
 
 ## Checklist uji di HP (Tahap 4)
 - [ ] Izin kalender: izinkan / tolak / cabut lewat Pengaturan lalu kembali ke app

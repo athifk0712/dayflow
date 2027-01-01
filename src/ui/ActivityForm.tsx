@@ -10,7 +10,7 @@ import { addDays, formatDuration, formatLongDate, formatRange, isSameDay, MINUTE
 import type { Activity, ActivityInput, CategoryId, Recurrence, RecurrenceFreq, Weekday } from '../domain/types';
 import { hasErrors, validateActivity } from '../domain/validation';
 import { useApp } from '../state/AppContext';
-import { useExternalEvents, useOccurrences } from '../state/hooks';
+import { useExternalEvents, useNow, useOccurrences } from '../state/hooks';
 import { Banner, Button, Chip, Icon, T } from './components';
 import { DatePickerModal, TimeField } from './pickers';
 import { radius, space, useTheme } from './theme';
@@ -38,6 +38,7 @@ export function ActivityForm({ initial, editing }: { initial: ActivityInput; edi
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const app = useApp();
+  const now = useNow();
   const fmt = app.settings.timeFormat;
 
   const [title, setTitle] = useState(initial.title);
@@ -104,7 +105,7 @@ export function ActivityForm({ initial, editing }: { initial: ActivityInput; edi
     [dayOcc, dayExt.events, editing?.id],
   );
   const conflicts = !errors.time ? findConflicts(start, end, busy) : [];
-  const suggestions = conflicts.length ? suggestFreeSlots(start, end, busy, { notBefore: isSameDay(day, Date.now()) ? Date.now() : undefined }) : [];
+  const suggestions = conflicts.length ? suggestFreeSlots(start, end, busy, { notBefore: isSameDay(day, now) ? now : undefined }) : [];
 
   // --- kalender tujuan
   const writable = app.writableCalendars;
@@ -126,7 +127,7 @@ export function ActivityForm({ initial, editing }: { initial: ActivityInput; edi
   };
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const today = startOfDay(Date.now());
+  const today = startOfDay(now);
   const tomorrow = addDays(today, 1);
 
   return (
@@ -291,7 +292,8 @@ export function ActivityForm({ initial, editing }: { initial: ActivityInput; edi
                     selected={on}
                     onPress={() => {
                       const days = new Set(recurrence.days ?? []);
-                      on ? days.delete(d) : days.add(d);
+                      if (on) days.delete(d);
+                      else days.add(d);
                       setRecurrence({ freq: 'custom', days: [...days] as Weekday[] });
                     }}
                     style={{ flex: 1, justifyContent: 'center', paddingHorizontal: 0 }}
